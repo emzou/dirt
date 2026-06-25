@@ -1,0 +1,135 @@
+:root {
+  --bg: #b09c8599;
+  --card: #b09c8599;
+  --accent: rgba(77, 188, 213, 0.656);
+  --good: #00a087ff;
+  --bad: #dc0000ff;
+  --text: #0f1115;
+  --muted: #8b909a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+header { margin-bottom: 24px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.5rem; text-align: center; }
+
+.screen { animation: fade 0.2s ease; }
+.hidden { display: none; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* START SCREEN */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.field select {
+  width: 70%;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid #2a2e38;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.8rem;
+}
+
+button.primary {
+  width: 70%;
+  background: var(--accent);
+  color: #2a2e38;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+button.primary:active { transform: scale(0.99); }
+
+#startMsg, #feedback {
+  text-align: center;
+  color: var(--muted);
+  min-height: 24px;
+  margin-top: 16px;
+}
+
+#updated {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* QUIZ SCREEN */
+#progress {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+#prompt {
+  font-size: 3.5rem;
+  text-align: center;
+  padding: 24px 0 4px;
+  min-height: 80px;
+}
+
+#promptSub {
+  text-align: center;
+  color: var(--muted);
+  min-height: 24px;
+  margin-bottom: 24px;
+}
+
+#choices {
+  display: grid;
+  grid-template-columns: 1fr ;
+  gap: 12px;
+}
+
+.choice {
+  background: var(--card);
+  border: 1px solid #4dbbd5ff;
+  border-radius: 12px;
+  padding: 18px;
+  font-size: 1.05rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0s, border-color 0s;
+}
+
+.choice:hover { border-color: var(--accent); }
+.choice:active { transform: scale(0.98); }
+.choice.correct { border-color: var(--good); background: rgba(62,207,142,0.12); }
+.choice.wrong { border-color: var(--bad); background: rgba(255,93,93,0.12); }
+.choice.disabled { pointer-events: none; opacity: 0.85; }
+
+/* RESULTS SCREEN */
+#finalScore {
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 24px 0 32px;
+}
+
+@media (max-width: 480px) {
+  #choices { grid-template-columns: 1fr; }
+  #prompt { font-size: 2.6rem; }
+}

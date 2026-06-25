@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fah.mp3</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>fah.mp3</h1>
+    <p id="updated">last updated: 2026-06-24</p>
+  </header>
+
+  <!-- START SCREEN -->
+  <section id="startScreen" class="screen">
+    <div class="field">
+      <label>Set</label>
+      <select id="setSelect"></select>
+    </div>
+    <div class="field">
+      <label>Direction</label>
+      <select id="directionSelect">
+        <option value="term_english">Hanzi → English</option>
+        <option value="term_pinyin">Hanzi → Pinyin</option>
+        <option value="english_term">English → Hanzi</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Girth</label>
+      <select id="lengthSelect">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+      </select>
+    </div>
+    <button id="startBtn" class="primary">start</button>
+    <div id="startMsg"></div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="quizScreen" class="screen hidden">
+    <div id="progress">0 / 0</div>
+    <div id="prompt"></div>
+    <div id="promptSub"></div>
+    <div id="choices"></div>
+    <div id="feedback"></div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="resultsScreen" class="screen hidden">
+    <h2>Done!</h2>
+    <div id="finalScore"></div>
+    <button id="playAgainBtn" class="primary">Play again</button>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
